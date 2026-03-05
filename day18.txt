@@ -1,0 +1,46 @@
+table:employee
+
+CREATE TABLE Employees_details(
+  id INT Primary Key,
+  name VARCHAR(30),
+  salary INT,
+  dob DATE,
+  department VARCHAR(30)
+);
+INSERT INTO Employees_details(id,name,salary,dob,department)
+VALUES(101,'Jack',2000,1997-05-19,'HR'),
+(102,'Jack',NULL,NULL,'HR'),
+(103,'Mack',6000,1997-03-10,'Developer'),
+(104,'Peter',4000,1998-07-16,'Tester'),
+(105,'Tom',3000,1998-11-03,'HR'),
+(106,'Leo',2500,1997-10-10,'Developer'),
+(107,'Roger',5300,1998-03-09,'Accounts'),
+(108,'Milke',2000,1998-03-09,NULL),
+(109,'Paul',4800,1998-12-28,'Developer'),
+(110,'Hannah',2000,1999-09-26,'Accounts');
+
+question:write an sql query retrieves the names of employees 
+whose salary is less than the average salary of all employees in the "employee" table?
+
+ans:--scalar subquery--
+SELECT name,salary
+FROM Employees_details
+WHERE salary<(SELECT AVG(salary) FROM Employees_details);
+
+question2:retrieve the names of employees wo work in departments with more tan 2 employees
+
+ans:--multi-row subquery--
+SELECT name,department
+FROM Employees_details
+--here in operator only use one column--
+WHERE department IN(SELECT department FROM Employees_details GROUP BY department
+                    HAVING COUNT(*)>2)
+GROUP BY department;
+
+question3:retrieve the details of those employees who have a salary higher than the average salary pf employees in their respective departments?
+
+ans:SELECT name,department,salary
+FROM Employees_details AS e1
+WHERE salary>(SELECT AVG(salary)
+              FROM Employees_details AS e2 WHERE e1.department=e2.department);
+
